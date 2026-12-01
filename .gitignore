@@ -1,0 +1,25 @@
+# Entornos virtuales
+vnv/
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Base de datos local (se crea sola al iniciar la API)
+*.sqlite
+*.sqlite3
+*.db
+
+# Variables de entorno y editores
+.env
+.vscode/
+.idea/
+
+# Material de clase y archivos de trabajo (no forman parte del proyecto)
+Instrucciones Clase/
+autenticacion/
+codigos
+Entrega*/

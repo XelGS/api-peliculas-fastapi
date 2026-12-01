@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de películas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎬</span>
+      <div>
+        <h1>Catálogo de películas</h1>
+        <p>Frontend que consume la API de FastAPI con JWT</p>
+      </div>
+    </div>
+    <div class="api-box">
+      <label for="apiUrl">URL de la API</label>
+      <input id="apiUrl" type="url" placeholder="https://mi-api.onrender.com" spellcheck="false">
+    </div>
+  </header>
+
+  <main>
+    <div id="message" class="message" role="status" hidden></div>
+
+    <!-- Inicio de sesión -->
+    <section id="loginView" class="card narrow">
+      <h2>Iniciar sesión</h2>
+      <p class="hint">Se envía un <code>POST /login</code> y la API responde con un token JWT.</p>
+      <form id="loginForm">
+        <label for="email">Correo</label>
+        <input id="email" type="email" required autocomplete="username">
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" required autocomplete="current-password">
+        <button type="submit" class="btn primary">Entrar</button>
+      </form>
+    </section>
+
+    <!-- CRUD de películas -->
+    <section id="appView" hidden>
+      <div class="toolbar">
+        <div class="session">
+          <span class="badge">Sesión iniciada</span>
+          <span id="tokenPreview" class="token" title="Token JWT"></span>
+        </div>
+        <button id="logoutBtn" class="btn">Cerrar sesión</button>
+      </div>
+
+      <div class="grid">
+        <section class="card">
+          <h2 id="formTitle">Agregar película</h2>
+          <form id="movieForm">
+            <label for="title">Título <small>(5 a 60 caracteres)</small></label>
+            <input id="title" required minlength="5" maxlength="60">
+
+            <label for="overview">Descripción <small>(15 a 60 caracteres)</small></label>
+            <input id="overview" required minlength="15" maxlength="60">
+
+            <div class="row">
+              <div>
+                <label for="year">Año</label>
+                <input id="year" type="number" required min="1888" max="2100" value="2023">
+              </div>
+              <div>
+                <label for="rating">Calificación <small>(1 a 10)</small></label>
+                <input id="rating" type="number" required min="1" max="10" step="0.1" value="8">
+              </div>
+            </div>
+
+            <label for="category">Categoría <small>(3 a 15 caracteres)</small></label>
+            <input id="category" required minlength="3" maxlength="15">
+
+            <div class="actions">
+              <button type="submit" id="saveBtn" class="btn primary">Guardar película</button>
+              <button type="button" id="cancelBtn" class="btn" hidden>Cancelar edición</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card wide">
+          <div class="list-head">
+            <h2>Películas registradas</h2>
+            <div class="search">
+              <input id="searchId" type="number" min="1" max="100" placeholder="Buscar por id">
+              <button id="searchBtn" class="btn">Buscar</button>
+              <button id="reloadBtn" class="btn">Ver todas</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th><th>Título</th><th>Descripción</th><th>Año</th>
+                  <th>Cal.</th><th>Categoría</th><th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="moviesBody"></tbody>
+            </table>
+          </div>
+          <p id="emptyMsg" class="hint" hidden>No hay películas registradas todavía.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>Actividad 2 (Tema 4) · FastAPI + JWT + SQLAlchemy</footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
