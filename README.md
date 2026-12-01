@@ -39,10 +39,15 @@ uvicorn main:app --reload --port 4000
 
 Después abre `http://127.0.0.1:4000/docs`.
 
+## API en línea
+
+- API: https://api-peliculas-fastapi.onrender.com
+- Documentación: https://api-peliculas-fastapi.onrender.com/docs
+
 ## Frontend
 
-Abre `frontend/index.html` en el navegador. Por defecto usa la URL definida en `frontend/config.js`; también se
-puede cambiar desde el campo «URL de la API» de la página.
+Abre `frontend/index.html` en el navegador. Por defecto usa la URL definida en `frontend/config.js` (la API en
+Render); también se puede cambiar desde el campo «URL de la API» de la página.
 
 ## Despliegue
 
